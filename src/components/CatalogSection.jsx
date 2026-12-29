@@ -120,7 +120,7 @@ export default function CatalogSection({
             return (
               <article
                 key={p.id}
-                className="shine-card glass-panel rounded-2xl p-5 hover:-translate-y-1.5 hover:shadow-cardHover transition-all duration-300 flex flex-col gap-3.5 animate-popIn"
+                className="shine-card glass-panel rounded-3xl p-5 hover:-translate-y-1.5 hover:shadow-cardHover transition-all duration-300 flex flex-col gap-3.5 animate-popIn"
                 style={{ animationDelay: `${Math.min(idx * 0.04, 0.35)}s` }}
               >
                 <div className="flex items-start justify-between gap-3">

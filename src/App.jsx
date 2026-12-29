@@ -85,8 +85,8 @@ const CARRD_TABS = [
 
 export default function App() {
   const [products, setProducts] = useLocalState("ays_web_products_v6", DEFAULT_PRODUCTS);
-  const [karyaList, setKaryaList] = useLocalState("ays_web_karya_v7", DEFAULT_KARYA);
-  const [orders, setOrders] = useLocalState("ays_web_orders_v7", DEFAULT_ORDERS);
+  const [karyaList, setKaryaList] = useLocalState("ays_web_karya_v8", DEFAULT_KARYA);
+  const [orders, setOrders] = useLocalState("ays_web_orders_v8", DEFAULT_ORDERS);
   const [testimonials, setTestimonials] = useLocalState("ays_web_testi_v6", DEFAULT_TESTIMONIALS);
   const [orderSeq, setOrderSeq] = useLocalState("ays_web_seq_v7", 105);
 

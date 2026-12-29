@@ -90,6 +90,26 @@ export const DEFAULT_PRODUCTS = [
 
 export const DEFAULT_KARYA = [
   {
+    id: "k-miwa",
+    title: "Kedai Miwa",
+    cat: "toko",
+    client: "miwa",
+    duration: "2 hari",
+    accent: "#ffb3d1",
+    accent2: "#ec6091",
+    tools: ["react", "tailwind", "kidcore pastel", "order wa"],
+    summary: "web kedai & toko digital bertema kidcore pastel yang ceria, gemes, dan gampang dipakai buat order~",
+    details: [
+      "tampilan storefront kidcore pastel dengan kartu produk penuh warna",
+      "pilihan menu/paket interaktif dan alur order cepat ke admin",
+      "responsif & ringan dibuka dari hp maupun laptop",
+    ],
+    quote: "gemes banget tampilannya, warna dan layoutnya pas banget sama konsep kedai miwa!",
+    liveUrl: "https://kedaimiwa.vercel.app",
+    visible: true,
+    previewType: "browser",
+  },
+  {
     id: "k1",
     title: "Aiyselle Store",
     cat: "toko",
@@ -337,11 +357,11 @@ export const DEFAULT_ORDERS = [
   {
     id: "WEB-104",
     buyer: "miwa",
-    items: "Custom Website Store — pastel cute — 2-3 hari x1",
+    items: "Kedai Miwa — kidcore pastel store — 2 hari x1",
     total: "xxx",
-    status: "desain & coding",
-    progressNote: "progress web baru buat miwa~ lagi nyusun layout & animasi gemes",
-    previewUrl: "",
+    status: "revisi & testing",
+    progressNote: "web kedai miwa udah bisa diintip preview-nya nih, lagi cek rapi di hp & pc~",
+    previewUrl: "https://kedaimiwa.vercel.app",
     time: "hari ini · baru saja",
     mine: false,
   },

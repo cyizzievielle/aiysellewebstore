@@ -11,12 +11,14 @@ body {
   color: #6b2d47;
   background-color: #fff3f8;
   background-image:
-    radial-gradient(circle at 15% 15%, rgba(255, 243, 176, 0.55) 0%, transparent 32%),
-    radial-gradient(circle at 85% 20%, rgba(186, 230, 253, 0.5) 0%, transparent 34%),
-    radial-gradient(circle at 80% 85%, rgba(233, 213, 255, 0.55) 0%, transparent 35%),
-    linear-gradient(rgba(255, 143, 184, 0.14) 1.5px, transparent 1.5px),
-    linear-gradient(90deg, rgba(255, 143, 184, 0.14) 1.5px, transparent 1.5px);
-  background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px, 28px 28px;
+    radial-gradient(circle at 14% 14%, rgba(255, 243, 176, 0.7) 0%, transparent 32%),
+    radial-gradient(circle at 86% 18%, rgba(186, 230, 253, 0.65) 0%, transparent 34%),
+    radial-gradient(circle at 82% 84%, rgba(233, 213, 255, 0.65) 0%, transparent 35%),
+    radial-gradient(rgba(255, 143, 184, 0.25) 2px, transparent 2px),
+    linear-gradient(rgba(255, 143, 184, 0.12) 1.5px, transparent 1.5px),
+    linear-gradient(90deg, rgba(255, 143, 184, 0.12) 1.5px, transparent 1.5px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px, 28px 28px, 28px 28px;
+  background-position: 0 0, 0 0, 0 0, 14px 14px, 0 0, 0 0;
   min-height: 100vh;
   overflow-x: hidden;
 }
