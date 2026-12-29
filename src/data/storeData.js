@@ -351,6 +351,28 @@ export const DEFAULT_KARYA = [
     visible: true,
     previewType: "browser",
   },
+  {
+    id: "k12",
+    title: "Kedai Miwaa",
+    cat: "toko",
+    client: "miwaa",
+    duration: "3 hari",
+    accent: "#fecdd3",
+    accent2: "#e11d48",
+    tools: ["react", "typescript", "gsap", "vercel"],
+    summary: "web top-up game manis untuk robux (via send & login) serta diamond mobile legends (dm mole) dengan multi-payment.",
+    details: [
+      "katalog top-up robux via send, robux via login, & diamonds mobile legends",
+      "mendukung pembayaran qris, dana, shopeepay, seabank, & gopay",
+      "animasi intro loader & tampilan storefront tematik yang responsif di hp",
+    ],
+    quote: "tampilannya manis banget dan alur order top-up nya gampang dipahami buyer!",
+    image: "/images/karya/kedaimiwa.jpg",
+    images: ["/images/karya/kedaimiwa.jpg"],
+    liveUrl: "https://kedaimiwa.vercel.app/",
+    visible: true,
+    previewType: "browser",
+  },
 ];
 
 export const DEFAULT_ORDERS = [
