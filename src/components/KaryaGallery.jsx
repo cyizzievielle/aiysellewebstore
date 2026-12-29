@@ -1,8 +1,15 @@
 import { useState, useEffect } from "react";
+import { createPortal } from "react-dom";
 import { Layers, ArrowUpRight, Monitor, Smartphone, Sparkles, X, Clock, User, ExternalLink } from "lucide-react";
 import { KARYA_CATEGORIES } from "../data/storeData";
 import { burstHearts } from "../utils/particles";
 import CustomEmoji from "./CustomEmoji";
+
+function resolveAsset(src) {
+  if (!src) return "";
+  if (/^https?:\/\//i.test(src) || src.startsWith("data:")) return src;
+  return `${import.meta.env.BASE_URL}${src.replace(/^\/+/, "")}`;
+}
 
 function karyaCatLabel(key) {
   const f = KARYA_CATEGORIES.find((c) => c.key === key);
@@ -17,7 +24,7 @@ function KaryaMockup({ k, large = false, viewMode = "auto", activeImg }) {
       : viewMode === "desktop"
       ? "browser"
       : k.previewType;
-  const imgSrc = activeImg || k.image;
+  const imgSrc = resolveAsset(activeImg || k.image);
 
   if (type === "browser") {
     return (
@@ -228,155 +235,157 @@ export default function KaryaGallery({ karyaList, onRequestCustom }) {
         </div>
       )}
 
-      {/* Preview Modal */}
-      {selectedKarya && (
-        <div
-          className="fixed inset-0 z-50 bg-ink/40 backdrop-blur-md flex items-center justify-center p-4"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) setSelectedKarya(null);
-          }}
-        >
+      {/* Preview Modal (Portal to document.body so never clipped by parent overflow/transform) */}
+      {selectedKarya &&
+        createPortal(
           <div
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="kmTitle"
-            className="bg-white/95 backdrop-blur-xl border border-white rounded-3xl p-5 sm:p-7 w-full max-w-2xl max-h-[90vh] overflow-y-auto nice-scroll shadow-2xl animate-popIn relative"
+            className="fixed inset-0 z-[100] bg-ink/45 backdrop-blur-md flex items-center justify-center p-4"
+            onClick={(e) => {
+              if (e.target === e.currentTarget) setSelectedKarya(null);
+            }}
           >
-            <button
-              type="button"
-              onClick={() => setSelectedKarya(null)}
-              aria-label="Tutup preview"
-              className="absolute right-4 top-4 w-9 h-9 rounded-full bg-rose-50 text-ink grid place-items-center hover:bg-rose-100 hover:text-pinkdeep transition"
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="kmTitle"
+              className="bg-white/95 backdrop-blur-xl border-2 border-pinkbrand rounded-3xl p-5 sm:p-7 w-full max-w-2xl max-h-[90vh] overflow-y-auto nice-scroll shadow-2xl animate-popIn relative"
             >
-              <X className="w-4 h-4" />
-            </button>
-
-            <span className="inline-flex items-center gap-1.5 bg-rose-50 text-pinkdeep text-xs font-bold px-3 py-1 rounded-full border border-rose-100 mb-2">
-              <Sparkles className="w-3.5 h-3.5" /> {karyaCatLabel(selectedKarya.cat)}
-            </span>
-            <h2
-              id="kmTitle"
-              className="font-display text-2xl font-extrabold text-ink mb-3 pr-8"
-            >
-              {selectedKarya.title}
-            </h2>
-
-            <div className="flex gap-1.5 mb-3">
-              {[
-                { key: "auto", label: "Default", Icon: Sparkles },
-                { key: "desktop", label: "Desktop", Icon: Monitor },
-                { key: "mobile", label: "Mobile", Icon: Smartphone },
-              ].map((m) => {
-                const IconComp = m.Icon;
-                return (
-                  <button
-                    key={m.key}
-                    type="button"
-                    onClick={() => setModalView(m.key)}
-                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold border transition ${
-                      modalView === m.key
-                        ? "bg-ink text-white border-ink"
-                        : "bg-white text-inksoft border-rose-100 hover:border-rose-300"
-                    }`}
-                  >
-                    <IconComp className="w-3.5 h-3.5" />
-                    {m.label}
-                  </button>
-                );
-              })}
-            </div>
-
-            <KaryaMockup k={selectedKarya} large viewMode={modalView} activeImg={activeImg} />
-
-            {selectedKarya.images && selectedKarya.images.length > 1 && (
-              <div className="flex gap-2 overflow-x-auto pt-3 pb-1">
-                {selectedKarya.images.map((img, i) => (
-                  <button
-                    key={img}
-                    type="button"
-                    onClick={() => setActiveImg(img)}
-                    className={`h-14 w-24 shrink-0 overflow-hidden rounded-xl border-2 transition ${
-                      (activeImg || selectedKarya.image) === img
-                        ? "border-pinkdeep scale-[1.03] shadow-sm"
-                        : "border-rose-100 opacity-65 hover:opacity-100"
-                    }`}
-                  >
-                    <img src={img} alt={`${selectedKarya.title} ${i + 1}`} className="w-full h-full object-cover" />
-                  </button>
-                ))}
-              </div>
-            )}
-
-            <div className="grid grid-cols-2 gap-3 mt-4 text-xs font-semibold">
-              <div className="p-3 rounded-2xl bg-rose-50/50 border border-rose-100 flex items-center gap-2.5">
-                <User className="w-4 h-4 text-pinkdeep" />
-                <div>
-                  <span className="text-inksoft block text-[11px]">Buyer</span>
-                  <span className="text-ink font-bold text-sm">{selectedKarya.client}</span>
-                </div>
-              </div>
-              <div className="p-3 rounded-2xl bg-rose-50/50 border border-rose-100 flex items-center gap-2.5">
-                <Clock className="w-4 h-4 text-pinkdeep" />
-                <div>
-                  <span className="text-inksoft block text-[11px]">Waktu Pengerjaan</span>
-                  <span className="text-ink font-bold text-sm">{selectedKarya.duration}</span>
-                </div>
-              </div>
-            </div>
-
-            <p className="text-sm font-medium text-inksoft leading-relaxed mt-3.5">
-              {selectedKarya.summary}
-            </p>
-            {selectedKarya.details && selectedKarya.details.length > 0 && (
-              <ul className="mt-3 space-y-1.5 text-xs sm:text-[13px] font-medium text-inksoft">
-                {selectedKarya.details.map((d) => (
-                  <li key={d} className="flex items-start gap-2">
-                    <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-pinkdeep shrink-0" />
-                    <span>{d}</span>
-                  </li>
-                ))}
-              </ul>
-            )}
-            <div className="mt-3 p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200 text-emerald-800 text-xs sm:text-sm font-semibold">
-              “{selectedKarya.quote}”
-            </div>
-            <div className="flex flex-wrap gap-1.5 mt-3.5">
-              {selectedKarya.tools.map((t) => (
-                <span
-                  key={t}
-                  className="text-xs font-semibold px-3 py-1 rounded-lg bg-rose-50/60 border border-rose-100 text-inksoft"
-                >
-                  {t}
-                </span>
-              ))}
-            </div>
-            <div className="flex gap-2.5 mt-5 flex-wrap">
-              {selectedKarya.liveUrl && (
-                <a
-                  href={/^https?:\/\//i.test(selectedKarya.liveUrl) ? selectedKarya.liveUrl : `https://${selectedKarya.liveUrl}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-1.5 h-12 px-5 rounded-full bg-white border border-line text-pinkdeep font-bold text-sm hover:bg-pinksoft transition"
-                >
-                  <ExternalLink className="w-4 h-4" />
-                  kunjungi web
-                </a>
-              )}
               <button
                 type="button"
-                onClick={(e) => {
-                  burstHearts(e.currentTarget, 12);
-                  onRequestCustom(selectedKarya);
-                  setSelectedKarya(null);
-                }}
-                className="flex-1 h-12 px-5 rounded-full bg-gradient-to-r from-pinkdeep to-pinkbrand text-white font-bold text-sm shadow-glow hover:brightness-105 transition"
+                onClick={() => setSelectedKarya(null)}
+                aria-label="Tutup preview"
+                className="sticky float-right top-0 z-10 w-9 h-9 rounded-full bg-rose-50 text-ink grid place-items-center hover:bg-rose-100 hover:text-pinkdeep transition"
               >
-                mau web gemes kayak gini~
+                <X className="w-4 h-4" />
               </button>
+
+              <span className="inline-flex items-center gap-1.5 bg-rose-50 text-pinkdeep text-xs font-bold px-3 py-1 rounded-full border border-rose-100 mb-2">
+                <Sparkles className="w-3.5 h-3.5" /> {karyaCatLabel(selectedKarya.cat)}
+              </span>
+              <h2
+                id="kmTitle"
+                className="font-display text-2xl font-extrabold text-ink mb-3 pr-8"
+              >
+                {selectedKarya.title}
+              </h2>
+
+              <div className="flex gap-1.5 mb-3">
+                {[
+                  { key: "auto", label: "Default", Icon: Sparkles },
+                  { key: "desktop", label: "Desktop", Icon: Monitor },
+                  { key: "mobile", label: "Mobile", Icon: Smartphone },
+                ].map((m) => {
+                  const IconComp = m.Icon;
+                  return (
+                    <button
+                      key={m.key}
+                      type="button"
+                      onClick={() => setModalView(m.key)}
+                      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold border transition ${
+                        modalView === m.key
+                          ? "bg-pinkdeep text-white border-pinkdeep"
+                          : "bg-white text-inksoft border-rose-100 hover:border-rose-300"
+                      }`}
+                    >
+                      <IconComp className="w-3.5 h-3.5" />
+                      {m.label}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <KaryaMockup k={selectedKarya} large viewMode={modalView} activeImg={activeImg} />
+
+              {selectedKarya.images && selectedKarya.images.length > 1 && (
+                <div className="flex gap-2 overflow-x-auto pt-3 pb-1">
+                  {selectedKarya.images.map((img, i) => (
+                    <button
+                      key={img}
+                      type="button"
+                      onClick={() => setActiveImg(img)}
+                      className={`h-14 w-24 shrink-0 overflow-hidden rounded-xl border-2 transition ${
+                        (activeImg || selectedKarya.image) === img
+                          ? "border-pinkdeep scale-[1.03] shadow-sm"
+                          : "border-rose-100 opacity-65 hover:opacity-100"
+                      }`}
+                    >
+                      <img src={resolveAsset(img)} alt={`${selectedKarya.title} ${i + 1}`} className="w-full h-full object-cover" />
+                    </button>
+                  ))}
+                </div>
+              )}
+
+              <div className="grid grid-cols-2 gap-3 mt-4 text-xs font-semibold">
+                <div className="p-3 rounded-2xl bg-rose-50/50 border border-rose-100 flex items-center gap-2.5">
+                  <User className="w-4 h-4 text-pinkdeep" />
+                  <div>
+                    <span className="text-inksoft block text-[11px]">Buyer</span>
+                    <span className="text-ink font-bold text-sm">{selectedKarya.client}</span>
+                  </div>
+                </div>
+                <div className="p-3 rounded-2xl bg-rose-50/50 border border-rose-100 flex items-center gap-2.5">
+                  <Clock className="w-4 h-4 text-pinkdeep" />
+                  <div>
+                    <span className="text-inksoft block text-[11px]">Waktu Pengerjaan</span>
+                    <span className="text-ink font-bold text-sm">{selectedKarya.duration}</span>
+                  </div>
+                </div>
+              </div>
+
+              <p className="text-sm font-medium text-inksoft leading-relaxed mt-3.5">
+                {selectedKarya.summary}
+              </p>
+              {selectedKarya.details && selectedKarya.details.length > 0 && (
+                <ul className="mt-3 space-y-1.5 text-xs sm:text-[13px] font-medium text-inksoft">
+                  {selectedKarya.details.map((d) => (
+                    <li key={d} className="flex items-start gap-2">
+                      <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-pinkdeep shrink-0" />
+                      <span>{d}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              <div className="mt-3 p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200 text-emerald-800 text-xs sm:text-sm font-semibold">
+                “{selectedKarya.quote}”
+              </div>
+              <div className="flex flex-wrap gap-1.5 mt-3.5">
+                {selectedKarya.tools.map((t) => (
+                  <span
+                    key={t}
+                    className="text-xs font-semibold px-3 py-1 rounded-lg bg-rose-50/60 border border-rose-100 text-inksoft"
+                  >
+                    {t}
+                  </span>
+                ))}
+              </div>
+              <div className="flex gap-2.5 mt-5 flex-wrap">
+                {selectedKarya.liveUrl && (
+                  <a
+                    href={/^https?:\/\//i.test(selectedKarya.liveUrl) ? selectedKarya.liveUrl : `https://${selectedKarya.liveUrl}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-1.5 h-12 px-5 rounded-full bg-white border border-line text-pinkdeep font-bold text-sm hover:bg-pinksoft transition"
+                  >
+                    <ExternalLink className="w-4 h-4" />
+                    kunjungi web
+                  </a>
+                )}
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    burstHearts(e.currentTarget, 12);
+                    onRequestCustom(selectedKarya);
+                    setSelectedKarya(null);
+                  }}
+                  className="flex-1 h-12 px-5 rounded-full bg-gradient-to-r from-pinkdeep to-pinkbrand text-white font-bold text-sm shadow-glow hover:brightness-105 transition"
+                >
+                  mau web gemes kayak gini~
+                </button>
+              </div>
             </div>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body
+        )}
     </section>
   );
 }
