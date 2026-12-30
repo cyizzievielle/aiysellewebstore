@@ -105,6 +105,8 @@ export const DEFAULT_KARYA = [
       "responsif & ringan dibuka dari hp maupun laptop",
     ],
     quote: "gemes banget tampilannya, warna dan layoutnya pas banget sama konsep kedai miwa!",
+    image: "/images/karya/kedaimiwa.jpg",
+    images: ["/images/karya/kedaimiwa.jpg"],
     liveUrl: "https://kedaimiwa.vercel.app",
     visible: true,
     previewType: "browser",
